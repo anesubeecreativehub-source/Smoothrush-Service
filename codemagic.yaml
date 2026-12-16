@@ -1,4 +1,3 @@
-
 workflows:
   android-workflow:
     name: Android Debug Build
@@ -6,12 +5,10 @@ workflows:
     environment:
       java: 17
     scripts:
-      - name: Fix Java Version
+      - name: Find Files
         script: |
-          sed -i '' 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle || sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle
-          sed -i '' 's/jvmTarget = "1.8"/jvmTarget = "17"/g' app/build.gradle || sed -i 's/jvmTarget = "1.8"/jvmTarget = "17"/g' app/build.gradle
-          sed -i '' "s/jvmTarget = '1.8'/jvmTarget = '17'/g" app/build.gradle || sed -i "s/jvmTarget = '1.8'/jvmTarget = '17'/g" app/build.gradle
-          cat app/build.gradle | grep -i "JavaVersion\|jvmTarget"
+          ls -R | head -n 100
+          find . -name "build.gradle*" -type f
       - name: Build Debug APK
         script: |
           wget https://services.gradle.org/distributions/gradle-8.9-bin.zip -q
