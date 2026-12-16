@@ -7,8 +7,6 @@ workflows:
     scripts:
       - name: Fix Java Version
         script: |
-          ls -R
-          find . -name "*.kts" -type f
           python3 -c "
           import pathlib, glob
           for f in glob.glob('**/*.kts', recursive=True):
@@ -20,7 +18,7 @@ workflows:
               pathlib.Path(f).write_text(t)
               print('fixed', f)
           "
-          cat app/build.gradle.kts | grep -i "JavaVersion\|jvmTarget\|JVM_"
+          cat app/build.gradle.kts || true
       - name: Build Debug APK
         script: |
           wget https://services.gradle.org/distributions/gradle-8.9-bin.zip -q
