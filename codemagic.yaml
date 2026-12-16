@@ -7,6 +7,9 @@ workflows:
     scripts:
       - name: Build Debug APK
         script: |
+          wget https://services.gradle.org/distributions/gradle-8.7-bin.zip -q
+          unzip -q gradle-8.7-bin.zip
+          export PATH=$PWD/gradle-8.7/bin:$PATH
           gradle :app:assembleDebug --stacktrace
     artifacts:
       - app/build/outputs/**/*.apk
