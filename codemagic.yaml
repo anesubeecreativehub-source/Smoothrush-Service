@@ -5,10 +5,22 @@ workflows:
     environment:
       java: 17
     scripts:
-      - name: Find Files
+      - name: Fix Java Version
         script: |
-          ls -R | head -n 100
-          find . -name "build.gradle*" -type f
+          ls -R
+          find . -name "*.kts" -type f
+          python3 -c "
+          import pathlib, glob
+          for f in glob.glob('**/*.kts', recursive=True):
+              t = pathlib.Path(f).read_text()
+              t = t.replace('VERSION_1_8', 'VERSION_17')
+              t = t.replace('JVM_1_8', 'JVM_17')
+              t = t.replace('jvmTarget = \"1.8\"', 'jvmTarget = \"17\"')
+              t = t.replace(\"jvmTarget = '1.8'\", \"jvmTarget = '17'\")
+              pathlib.Path(f).write_text(t)
+              print('fixed', f)
+          "
+          cat app/build.gradle.kts | grep -i "JavaVersion\|jvmTarget\|JVM_"
       - name: Build Debug APK
         script: |
           wget https://services.gradle.org/distributions/gradle-8.9-bin.zip -q
